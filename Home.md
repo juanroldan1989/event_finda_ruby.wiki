@@ -123,6 +123,69 @@ filter.by_category_slug("outdoor,bar,alternative")
 
 More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/categories
 
+### 4. Locations
+
+Create a new filter instance to retrieve `Locations` like this:
+
+```ruby
+auth   = { username: "jhon", password: "123123abcabc" }
+filter = EventFindaRuby::Locations.new(auth)
+```
+
+and then call API methods to retrieve locations.
+
+#### 4.1 API Methods
+All methods are `chainable`, they can be applied one after another to conform the desired request.
+
+API methods available to interact with the `Locations` resource so far are:
+
+To retrieve `featured` locations:
+
+```ruby
+filter.by_featured
+```
+
+To retrieve locations and their N child locations associated:
+
+```ruby
+filter.with_level(5)
+```
+
+To retrieve locations which are a descendent of this `location_id` or multiple ids:
+
+```ruby
+filter.by_location("25")
+filter.by_location("25,28,35")
+```
+
+To retrieve locations by a `location_slug` or multiple location slugs:
+
+```ruby
+filter.by_location_slug("auckland")
+filter.by_location_slug("auckland,auckland-central,panmure")
+```
+
+To retrieve locations based on their `latitude/longitude` (this filter only makes sense if you also specify the `sort_by` and/or `radius` filters:
+
+```ruby
+filter.by_point("-36.84846,174.763332")
+```
+
+To retrieve locations within `N` kilometers from a given `point`:
+
+```ruby
+filter.by_point("-36.84846,174.763332").by_radius(N)
+```
+
+To retrieve locations which are (or not) marked as `venue`:
+
+```ruby
+filter.by_venue("true")  # locations marked as 'venue'
+filter.by_venue("false") # locations not marked as 'venue'
+```
+
+More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/locations
+
 ## Common API methods
 
 These are API methods available for all resources.
