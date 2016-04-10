@@ -165,10 +165,22 @@ filter.by_location_slug("auckland")
 filter.by_location_slug("auckland,auckland-central,panmure")
 ```
 
-To retrieve locations based on their `latitude/longitude` (this filter only makes sense if you also specify the `sort_by` and/or `radius` filters:
+To retrieve locations based on their `latitude/longitude` (this filter only makes sense if you also specify the `sort_by` and/or `by_radius` filters:
 
 ```ruby
-filter.by_point("-36.84846,174.763332")
+filter.by_point("-36.84846,174.763332").sort_by("distance")
+```
+
+To retrieve locations sorted by `popularity`:
+
+```ruby
+filter.sort_by("popularity")
+```
+
+To retrieve locations based on their `distance` to a point (this filter only makes sense if `by_point` filter is applied):
+
+```ruby
+filter.by_point("-36.84846,174.763332").sort_by("distance")
 ```
 
 To retrieve locations within `N` kilometers from a given `point`:
