@@ -3,7 +3,7 @@
 ## Usage
 To start using the gem, you should get a developer account (free) from EventFinda's website: http://www.eventfinda.co.nz/api/v2/index
 
-EventFinda will provide you with a `username/password` pair so you can use from now on.
+EventFinda will provide you with a `username/password` pair so you can use it from now on.
 
 ### 1. Events
 
