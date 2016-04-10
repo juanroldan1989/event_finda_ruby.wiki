@@ -75,7 +75,7 @@ All methods are `chainable`, they can be applied one after another to conform th
 
 API methods available to interact with the `Artists` resource so far are:
 
-To retrieve artists by a `category_id` or multiple categories:
+To retrieve artists by a `category_id` or multiple ids:
 
 ```ruby
 filter.by_category("25")
@@ -86,8 +86,42 @@ To retrieve artists by a `category_slug` or multiple category slugs:
 
 ```ruby
 filter.by_category_slug("punk")
-filter.by_category_slug("punk,rock,blues")
+filter.by_category_slug("punk,rock,blues,hip-hop-rap")
 ```
+
+More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/artists
+
+### 3. Categories
+
+Create a new filter instance to retrieve `Categories` like this:
+
+```ruby
+auth   = { username: "jhon", password: "123123abcabc" }
+filter = EventFindaRuby::Categories.new(auth)
+```
+
+and then call API methods to retrieve categories.
+
+#### 3.1 API Methods
+All methods are `chainable`, they can be applied one after another to conform the desired request.
+
+API methods available to interact with the `Categories` resource so far are:
+
+To retrieve categories which are a descendent of this `category_id` or multiple ids:
+
+```ruby
+filter.by_category("67")
+filter.by_category("67,39,125")
+```
+
+To retrieve categories which are a descendent of the category specified by this `category_slug` or multiple slugs:
+
+```ruby
+filter.by_category_slug("outdoor")
+filter.by_category_slug("outdoor,bar,alternative")
+```
+
+More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/categories
 
 ## Common API methods
 
