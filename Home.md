@@ -7,7 +7,7 @@ EventFinda will provide you with a `username/password` pair so you can use from 
 
 ### 1. Events
 
-Create a new filter instance to retrieve `Events` like so:
+Create a new filter instance to retrieve `Events` like this:
 
 ```ruby
 auth   = { username: "jhon", password: "123123abcabc" }
@@ -51,13 +51,55 @@ To retrieve events starting on `2016-05-22` and finishing `2016-10-28`:
 filter.by_start_date("2016-05-22").by_end_date("2016-10-28")
 ```
 
-To retrieve events containing `any` of these keywords `["fun", "cinema", "outdoor"]`:
+Once applied all the filters you need, make the API call to get the events:
+
+```ruby
+filter.results
+```
+
+More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/events
+
+### 2. Artists
+
+Create a new filter instance to retrieve `Artists` like this:
+
+```ruby
+auth   = { username: "jhon", password: "123123abcabc" }
+filter = EventFindaRuby::Artists.new(auth)
+```
+
+and then call API methods to retrieve artists.
+
+#### 2.1 API Methods
+All methods are `chainable`, they can be applied one after another to conform the desired request.
+
+API methods available to interact with the `Artists` resource so far are:
+
+To retrieve artists by a `category_id` or multiple categories:
+
+```ruby
+filter.by_category("25")
+filter.by_category("25,28,35")
+```
+
+To retrieve artists by a `category_slug` or multiple category slugs:
+
+```ruby
+filter.by_category_slug("punk")
+filter.by_category_slug("punk,rock,blues")
+```
+
+## Common API methods
+
+These are API methods available for all resources.
+
+To retrieve resources containing `any` of these keywords `["fun", "cinema", "outdoor"]`:
 
 ```ruby
 filter.by_keywords_or(["fun", "cinema", "outdoor"])
 ```
 
-To retrieve events containing `all` of these keywords `["beach", "music", "free"]`:
+To retrieve resources containing `all` of these keywords `["beach", "music", "free"]`:
 
 ```ruby
 filter.by_keywords_and(["beach", "music", "free"])
@@ -69,19 +111,13 @@ To setup your `own keywords logic`:
 filter.by_query("(fun+AND+music+AND+beach)+OR+beach")
 ```
 
-By default, API is returning `20 events tops` on each request. Less events can be retrieved like this:
+By default, API is returning `20 results tops` on each request. Less results can be retrieved like this:
 
 ```ruby
 filter.by_rows(15)
 ```
 
-Once applied all the filters you need, make the API call to get the events:
-
-```ruby
-filter.results
-```
-
-More information about filters and its own requirements are defined here: http://www.eventfinda.co.nz/api/v2/events
+More information about common API methods can be found here: http://www.eventfinda.co.nz/api/v2/endpoints
 
 ## Response
 The response format is JSON by default. It can be changed to XML like this:
