@@ -88,6 +88,12 @@ filter.by_category_slug("punk")
 filter.by_category_slug("punk,rock,blues,hip-hop-rap")
 ```
 
+Once applied all the filters you need, make the API call to get the artists:
+
+```ruby
+filter.results
+```
+
 More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/artists
 
 ### 3. Categories
@@ -118,6 +124,12 @@ To retrieve categories which are a descendent of the category specified by this 
 ```ruby
 filter.by_category_slug("outdoor")
 filter.by_category_slug("outdoor,bar,alternative")
+```
+
+Once applied all the filters you need, make the API call to get the categories:
+
+```ruby
+filter.results
 ```
 
 More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/categories
@@ -193,6 +205,12 @@ To retrieve locations which are (or not) marked as `venue`:
 ```ruby
 filter.by_venue("true")  # locations marked as 'venue'
 filter.by_venue("false") # locations not marked as 'venue'
+```
+
+Once applied all the filters you need, make the API call to get the locations:
+
+```ruby
+filter.results
 ```
 
 More information about filters and its own requirements can be found here: http://www.eventfinda.co.nz/api/v2/locations
