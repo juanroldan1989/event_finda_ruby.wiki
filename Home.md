@@ -27,7 +27,6 @@ filter.by_free
 ```
 
 To retrieve `featured` events:
-`featured` events:
 
 ```ruby
 filter.by_featured
