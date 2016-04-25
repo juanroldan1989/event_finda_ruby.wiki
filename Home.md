@@ -5,13 +5,23 @@ To start using the gem, you should get a developer account (free) from EventFind
 
 EventFinda will provide you with a `username/password` pair so you can use it from now on.
 
+Setup those credentials within an initializer:
+
+```ruby
+# event_finda_initializer.rb
+
+EventFindaRuby.configure do |config|
+  config.username = "event_finda"
+  config.password = "123123"
+end
+```
+
 ### 1. Events
 
 Create a new filter instance to retrieve `Events` like this:
 
 ```ruby
-auth   = { username: "jhon", password: "123123abcabc" }
-filter = EventFindaRuby::Events.new(auth)
+filter = EventFindaRuby::Events.new
 ```
 
 and then call API methods to retrieve events.
@@ -63,8 +73,7 @@ More information about filters and its own requirements can be found here: http:
 Create a new filter instance to retrieve `Artists` like this:
 
 ```ruby
-auth   = { username: "jhon", password: "123123abcabc" }
-filter = EventFindaRuby::Artists.new(auth)
+filter = EventFindaRuby::Artists.new
 ```
 
 and then call API methods to retrieve artists.
@@ -101,8 +110,7 @@ More information about filters and its own requirements can be found here: http:
 Create a new filter instance to retrieve `Categories` like this:
 
 ```ruby
-auth   = { username: "jhon", password: "123123abcabc" }
-filter = EventFindaRuby::Categories.new(auth)
+filter = EventFindaRuby::Categories.new
 ```
 
 and then call API methods to retrieve categories.
@@ -139,8 +147,7 @@ More information about filters and its own requirements can be found here: http:
 Create a new filter instance to retrieve `Locations` like this:
 
 ```ruby
-auth   = { username: "jhon", password: "123123abcabc" }
-filter = EventFindaRuby::Locations.new(auth)
+filter = EventFindaRuby::Locations.new
 ```
 
 and then call API methods to retrieve locations.
@@ -255,7 +262,7 @@ filter.with_extension("xml")
 Results are provided as an array of objects with the following structure (JSON):
 
 ```ruby
-filter = EventFindaRuby::Events.new(auth)
+filter = EventFindaRuby::Events.new
 filter.results
 => [
   { "id": 353192,
@@ -297,19 +304,19 @@ For the sake of the example here, **location**, **category**, **sessions**, **ti
 This gem allow developers to query `Events`, `Artists`, `Categories` and `Locations` resources from the EventFinda API:
 
 ```ruby
-filter = EventFindaRuby::Events.new(auth)
+filter = EventFindaRuby::Events.new
 ```
 
 ```ruby
-filter = EventFindaRuby::Artists.new(auth)
+filter = EventFindaRuby::Artists.new
 ```
 
 ```ruby
-filter = EventFindaRuby::Categories.new(auth)
+filter = EventFindaRuby::Categories.new
 ```
 
 ```ruby
-filter = EventFindaRuby::Locations.new(auth)
+filter = EventFindaRuby::Locations.new
 ```
 ## Implementation
 
@@ -330,13 +337,6 @@ class EventsController < ApplicationController
 
   private
 
-  def auth
-    {
-      username: Rails.application.config.finda_user_name,
-      password: Rails.application.config.finda_password
-    }
-  end
-
   def collection
     @collection ||= events_filter.results
   end
@@ -346,7 +346,7 @@ class EventsController < ApplicationController
   end
 
   def filter
-    @filter ||= EventFindaRuby::Events.new(auth)
+    @filter ||= EventFindaRuby::Events.new
   end
 end
 ```
