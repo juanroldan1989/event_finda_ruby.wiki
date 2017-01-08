@@ -355,6 +355,6 @@ end
 
 Questions or problems? Please post them on the [issue tracker](https://github.com/juanroldan1989/event_finda_ruby/github/issues). You can contribute changes by forking the project and submitting a pull request. You can ensure the tests are passing by running `bundle` and `rake`.
 
-## License
+## Copyright
 
-[MIT](http://opensource.org/licenses/MIT)
+Copyright © 2017 Juan Roldan. See [LICENSE.txt](https://github.com/juanroldan1989/event_finda_ruby/blob/master/LICENSE.txt) for further details.
